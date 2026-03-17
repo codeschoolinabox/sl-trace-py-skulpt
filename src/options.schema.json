@@ -1,0 +1,209 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "py-skulpt-tracer-options",
+  "title": "Python Skulpt Tracer Options",
+  "description": "Configuration options for the py:skulpt execution tracer",
+  "type": "object",
+  "properties": {
+    "bindings": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "object",
+          "properties": {
+            "assignment": { "type": "boolean", "default": true },
+            "augmented": { "type": "boolean", "default": true },
+            "annotation": { "type": "boolean", "default": false },
+            "unpacking": { "type": "boolean", "default": true },
+            "global": { "type": "boolean", "default": false },
+            "nonlocal": { "type": "boolean", "default": false },
+            "walrus": { "type": "boolean", "default": false }
+          },
+          "additionalProperties": false
+        },
+        "events": {
+          "type": "object",
+          "properties": {
+            "create": { "type": "boolean", "default": true },
+            "assign": { "type": "boolean", "default": true },
+            "read": { "type": "boolean", "default": true },
+            "delete": { "type": "boolean", "default": false }
+          },
+          "additionalProperties": false
+        },
+        "filter": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        }
+      },
+      "additionalProperties": false
+    },
+    "functions": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "object",
+          "properties": {
+            "function": { "type": "boolean", "default": true },
+            "lambda": { "type": "boolean", "default": false },
+            "method": { "type": "boolean", "default": false },
+            "classmethod": { "type": "boolean", "default": false },
+            "staticmethod": { "type": "boolean", "default": false },
+            "builtin": { "type": "boolean", "default": false },
+            "generator": { "type": "boolean", "default": false },
+            "asyncFunction": { "type": "boolean", "default": false },
+            "asyncGenerator": { "type": "boolean", "default": false }
+          },
+          "additionalProperties": false
+        },
+        "events": {
+          "type": "object",
+          "properties": {
+            "definition": { "type": "boolean", "default": true },
+            "call": { "type": "boolean", "default": true },
+            "arguments": { "type": "boolean", "default": true },
+            "return": { "type": "boolean", "default": true },
+            "yield": { "type": "boolean", "default": false },
+            "yieldFrom": { "type": "boolean", "default": false },
+            "await": { "type": "boolean", "default": false }
+          },
+          "additionalProperties": false
+        },
+        "filter": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        }
+      },
+      "additionalProperties": false
+    },
+    "controlFlow": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "object",
+          "properties": {
+            "conditional": { "type": "boolean", "default": true },
+            "whileLoop": { "type": "boolean", "default": true },
+            "forLoop": { "type": "boolean", "default": true },
+            "comprehension": { "type": "boolean", "default": false },
+            "match": { "type": "boolean", "default": false },
+            "assert": { "type": "boolean", "default": false },
+            "pass": { "type": "boolean", "default": false },
+            "withStatement": { "type": "boolean", "default": false }
+          },
+          "additionalProperties": false
+        },
+        "events": {
+          "type": "object",
+          "properties": {
+            "test": { "type": "boolean", "default": true },
+            "branch": { "type": "boolean", "default": true },
+            "iteration": { "type": "boolean", "default": true },
+            "jump": { "type": "boolean", "default": true }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "scopes": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "object",
+          "properties": {
+            "module": { "type": "boolean", "default": true },
+            "function": { "type": "boolean", "default": true },
+            "class": { "type": "boolean", "default": false },
+            "comprehension": { "type": "boolean", "default": false }
+          },
+          "additionalProperties": false
+        },
+        "events": {
+          "type": "object",
+          "properties": {
+            "enter": { "type": "boolean", "default": true },
+            "exit": { "type": "boolean", "default": true }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "errorHandling": {
+      "type": "object",
+      "properties": {
+        "raise": { "type": "boolean", "default": true },
+        "try": { "type": "boolean", "default": true },
+        "except": { "type": "boolean", "default": true },
+        "finally": { "type": "boolean", "default": true },
+        "callstack": { "type": "boolean", "default": false }
+      },
+      "additionalProperties": false
+    },
+    "classes": {
+      "type": "object",
+      "properties": {
+        "definition": { "type": "boolean", "default": false },
+        "inheritance": { "type": "boolean", "default": false },
+        "instantiation": { "type": "boolean", "default": false },
+        "decorator": { "type": "boolean", "default": false },
+        "methodResolution": { "type": "boolean", "default": false }
+      },
+      "additionalProperties": false
+    },
+    "operators": {
+      "type": "object",
+      "properties": {
+        "arithmetic": { "type": "boolean", "default": false },
+        "comparison": { "type": "boolean", "default": false },
+        "logical": { "type": "boolean", "default": false },
+        "bitwise": { "type": "boolean", "default": false },
+        "unary": { "type": "boolean", "default": false }
+      },
+      "additionalProperties": false
+    },
+    "dataStructures": {
+      "type": "object",
+      "properties": {
+        "literals": { "type": "boolean", "default": false },
+        "comprehensions": { "type": "boolean", "default": false },
+        "slicing": { "type": "boolean", "default": false },
+        "indexing": { "type": "boolean", "default": false },
+        "mutation": { "type": "boolean", "default": false }
+      },
+      "additionalProperties": false
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "access": { "type": "boolean", "default": false },
+        "assign": { "type": "boolean", "default": false },
+        "delete": { "type": "boolean", "default": false },
+        "descriptors": { "type": "boolean", "default": false }
+      },
+      "additionalProperties": false
+    },
+    "imports": {
+      "type": "object",
+      "properties": {
+        "import": { "type": "boolean", "default": false },
+        "fromImport": { "type": "boolean", "default": false },
+        "importAs": { "type": "boolean", "default": false }
+      },
+      "additionalProperties": false
+    },
+    "expressions": {
+      "type": "object",
+      "properties": {
+        "ternary": { "type": "boolean", "default": false },
+        "fstring": { "type": "boolean", "default": false },
+        "stringOps": { "type": "boolean", "default": false }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
